@@ -18,7 +18,7 @@ function renderCartContents() {
 
   let total = 0;
   for (const item of cartItems) {
-    total += item.FinalPrice * item.quantity;
+    total += item.FinalPrice * (item.quantity ?? 1);
   }
 
   const cartTotal = document.querySelector(".cart-total");
@@ -57,7 +57,7 @@ function cartItemTemplate(item) {
   <a href="#" class="cart-card__image">
     <img
       src="${
-        item.selectedColor?.ColorPreviewImageSrc || item.Images.PrimaryMedium
+        item.selectedColor?.ColorPreviewImageSrc || item.Images?.PrimaryMedium || item.Image
       }"
       alt="${item.Name}"
     />
@@ -71,7 +71,7 @@ function cartItemTemplate(item) {
     <span>Quantity: ${item.quantity || 1}</span>
     <button class="quantity-increase" data-id="${item.Id}" data-color="${item.selectedColor?.ColorCode || ""}">+</button>
   </div>
-  <p class="cart-card__price">$${(item.FinalPrice * item.quantity).toFixed(2)}</p>
+  <p class="cart-card__price">$${(item.FinalPrice * (item.quantity ?? 1)).toFixed(2)}</p>
   <span class="cart-remove" data-id="${item.Id}" data-color="${item.selectedColor?.ColorCode || ""}">X</span>
 </li>`;
 
